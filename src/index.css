@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+@property --beam {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+body {
+  font-family: var(--font-body);
+  color: #171512;
+  -webkit-font-smoothing: antialiased;
+  background: #f5efe4;
+  overflow-x: hidden;
+}
+
+button,
+select,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled),
+select {
+  cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #b69a72;
+  outline-offset: 3px;
+}
+
+::selection {
+  color: #171512;
+  background: #b69a72;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ede2d1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b69a72;
+  border: 2px solid #ede2d1;
+  border-radius: 8px;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.card-shadow-dark {
+  box-shadow: 0 32px 80px -32px #0009;
+}
+
+/* A band of light that crosses solid buttons on hover. */
+.sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent 25%, rgb(182 154 114 / 0.55) 50%, transparent 75%);
+  transform: translateX(-110%);
+}
+
+@media (hover: hover) {
+  .sheen:hover::before {
+    transform: translateX(110%);
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* Gold light travelling around the edge of the featured card. */
+.beam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: conic-gradient(from var(--beam), transparent 0 58%, #9a7f5c 72%, #f5efe4 84%, #b69a72 90%, transparent 100%);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: beam 7s linear infinite;
+}
+
+@keyframes beam {
+  to {
+    --beam: 360deg;
+  }
+}
+
+/* Slow warm light drifting behind light sections. */
+.drift {
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(7%, 6%, 0) scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
